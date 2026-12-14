@@ -411,7 +411,8 @@ fun Bubble(m: ChatMsg) {
         ) {
             SelectionContainer {
                 Text(
-                    m.text, Modifier.padding(10.dp),
+                    m.text.replace("**", "").replace("__", "").replace(Regex("(?m)^#{1,6}\\s*"), ""),
+                    Modifier.padding(10.dp),
                     color = if (m.fromUser) Color.Black else MaterialTheme.colorScheme.onSurface
                 )
             }
