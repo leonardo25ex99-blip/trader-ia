@@ -156,7 +156,7 @@ class MainVM(app: Application) : AndroidViewModel(app) {
 
     // ---------- Bot ----------
 
-    fun setBotEnabled(on: Boolean) {
+    fun changeBotEnabled(on: Boolean) {
         prefs.botEnabled = on
         botEnabled = on
         Scheduler.update(ctx)
@@ -216,7 +216,7 @@ class MainVM(app: Application) : AndroidViewModel(app) {
 
     // ---------- Ajustes ----------
 
-    fun setTestnet(on: Boolean) {
+    fun changeTestnet(on: Boolean) {
         prefs.testnet = on
         testnet = on
         agent.reset()
@@ -225,7 +225,7 @@ class MainVM(app: Application) : AndroidViewModel(app) {
         balances = emptyList()
         orders = emptyList()
         if (!on && prefs.botEnabled) {
-            setBotEnabled(false)
+            changeBotEnabled(false)
             toast = "Modo REAL activado. Apagué el bot por seguridad; enciéndelo de nuevo si quieres."
         } else {
             toast = if (on) "Modo TESTNET (dinero de prueba)" else "Modo REAL activado"

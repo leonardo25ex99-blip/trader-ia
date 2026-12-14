@@ -488,7 +488,7 @@ fun BotScreen(vm: MainVM) {
                     )
                     Switch(
                         checked = vm.botEnabled,
-                        onCheckedChange = { on -> if (on) askEnable = true else vm.setBotEnabled(false) }
+                        onCheckedChange = { on -> if (on) askEnable = true else vm.changeBotEnabled(false) }
                     )
                 }
                 Hint("Operaciones hoy: ${vm.botTradesToday} de ${p.botMaxTradesDay} · Estrategia guardada: ${p.botStrategy} en ${p.botSymbol}")
@@ -548,7 +548,7 @@ fun BotScreen(vm: MainVM) {
                 ", con la estrategia ${p.botStrategy} en ${p.botSymbol}, máximo ${fmt(p.botMaxUsdt)} USDT por operación y " +
                 "${p.botMaxTradesDay} operaciones al día.\n\nNinguna estrategia garantiza ganancias. Puedes apagarlo cuando quieras.",
             okText = "Activar",
-            onOk = { vm.setBotEnabled(true); askEnable = false },
+            onOk = { vm.changeBotEnabled(true); askEnable = false },
             onDismiss = { askEnable = false }
         )
     }
@@ -580,7 +580,7 @@ fun SettingsScreen(vm: MainVM) {
                     }
                     Switch(
                         checked = !vm.testnet,
-                        onCheckedChange = { real -> if (real) askReal = true else vm.setTestnet(true) }
+                        onCheckedChange = { real -> if (real) askReal = true else vm.changeTestnet(true) }
                     )
                 }
             }
@@ -628,7 +628,7 @@ fun SettingsScreen(vm: MainVM) {
             text = "El chat, las operaciones rápidas y el bot trabajarán con los fondos reales de tu cuenta. " +
                 "Revisa que tu API Key NO tenga permiso de retiros. El bot se apagará al cambiar de modo.",
             okText = "Cambiar a REAL",
-            onOk = { vm.setTestnet(false); askReal = false },
+            onOk = { vm.changeTestnet(false); askReal = false },
             onDismiss = { askReal = false }
         )
     }
