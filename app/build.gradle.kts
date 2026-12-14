@@ -14,7 +14,21 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-    buildTypes { release { isMinifyEnabled = false } }
+    signingConfigs {
+        create("fija") {
+            storeFile = file("traderia.keystore")
+            storePassword = "traderia123"
+            keyAlias = "traderia"
+            keyPassword = "traderia123"
+        }
+    }
+    buildTypes {
+        debug { signingConfig = signingConfigs.getByName("fija") }
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("fija")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
